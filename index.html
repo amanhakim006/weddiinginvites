@@ -796,7 +796,7 @@
     .form-control {
       width: 100%;
       padding: 11px 14px;
-      border-radius: 12px; https://script.google.com/macros/s/AKfycbzlkLVw0zjMOxt3BTrMJzX9VJsCeG2v-DDwN9rykpGvRGQf2KORSB8s75LEv8crzs91/exec
+      border-radius: 12px;
       border: 1px solid rgba(198, 161, 91, 0.55);
       background: var(--champagne);
       font-family: 'Cormorant Garamond', serif;
@@ -953,7 +953,7 @@
       </div>
     </section>
 
-    <!-- 3. INTERACTIVE SCRATCH HEARTS (1ST HEART: WEDDING DATE & TIME, 2ND HEART: RECEPTION DATE & TIME) -->
+    <!-- 3. INTERACTIVE SCRATCH HEARTS -->
     <section class="section-block scratch-section">
       <div class="reveal-item">
         <div class="section-kicker">Save The Dates</div>
@@ -961,7 +961,6 @@
         <div class="gold-ornament"><span></span><i></i><span></span></div>
 
         <div class="dual-hearts-grid">
-          <!-- FIRST HEART: WEDDING DATE & TIME -->
           <div class="scratch-card-box reveal-item reveal-delay-1">
             <div class="scratch-box-header">Nikah Ceremony</div>
             <div class="heart-stage">
@@ -977,7 +976,6 @@
             <p class="scratch-hint" id="statusWedding">Gently scratch the heart to reveal the Wedding date &amp; time</p>
           </div>
 
-          <!-- SECOND HEART: RECEPTION DATE & TIME -->
           <div class="scratch-card-box reveal-item reveal-delay-2">
             <div class="scratch-box-header">Dawat-e-Walima</div>
             <div class="heart-stage">
@@ -1002,7 +1000,7 @@
       </div>
     </section>
 
-    <!-- 4. LIVE COUNTDOWN TO WEDDING (20 DEC 2026, 12:40 PM) -->
+    <!-- 4. LIVE COUNTDOWN -->
     <section class="section-block">
       <div class="reveal-item">
         <div class="section-kicker">Counting Every Moment</div>
@@ -1090,7 +1088,7 @@
       </div>
     </section>
 
-    <!-- 7. RSVP & BLESSINGS -->
+    <!-- 7. RSVP & BLESSINGS (DIRECT EMAIL TO amanhakim037@gmail.com) -->
     <section class="section-block">
       <div class="reveal-item">
         <div class="section-kicker">Be A Part Of Our Joy</div>
@@ -1105,19 +1103,19 @@
           <div class="form-group">
             <label for="guestEvent">Attending Event</label>
             <select class="form-control" id="guestEvent">
-              <option value="Both Events">Both Nikah (20 Dec) &amp; Walima (22 Dec)</option>
-              <option value="Nikah Ceremony">Nikah Ceremony — 20th Dec (Nimbut)</option>
-              <option value="Dawat-e-Walima">Dawat-e-Walima — 22nd Dec (Koregaon)</option>
+              <option value="Both Events (Nikah & Walima)">Both Nikah (20 Dec) &amp; Walima (22 Dec)</option>
+              <option value="Nikah Ceremony (20 Dec - Nimbut)">Nikah Ceremony — 20th Dec (Nimbut)</option>
+              <option value="Dawat-e-Walima (22 Dec - Koregaon)">Dawat-e-Walima — 22nd Dec (Koregaon)</option>
             </select>
           </div>
           <div class="form-group">
             <label for="guestCount">Number of Guests</label>
             <select class="form-control" id="guestCount">
-              <option value="1">1 Guest</option>
-              <option value="2" selected>2 Guests</option>
-              <option value="3">3 Guests</option>
-              <option value="4">4 Guests</option>
-              <option value="5+">Family (5+ Guests)</option>
+              <option value="1 Guest">1 Guest</option>
+              <option value="2 Guests" selected>2 Guests</option>
+              <option value="3 Guests">3 Guests</option>
+              <option value="4 Guests">4 Guests</option>
+              <option value="Family (5+ Guests)">Family (5+ Guests)</option>
             </select>
           </div>
           <div class="form-group">
@@ -1129,7 +1127,8 @@
 
         <div class="rsvp-form rsvp-success" id="rsvpSuccess">
           <h4>JazakAllah Khair!</h4>
-          <p id="rsvpSummary" style="font-size:1.05rem;color:var(--text-muted);line-height:1.5;"></p>
+          <p id="rsvpSummary" style="font-size:1.05rem;color:var(--text-muted);line-height:1.5;margin-bottom:14px;"></p>
+          <a id="fallbackMailLink" class="btn-luxury" href="#" style="width:100%;">Open Email App Again</a>
         </div>
       </div>
     </section>
@@ -1413,50 +1412,39 @@
     setInterval(updateCountdown, 1000);
 
     /* ==========================================================
-       8. GOOGLE SHEETS ("Untitled spreadsheet") RSVP HANDLER
+       8. DIRECT EMAIL RSVP HANDLER (amanhakim037@gmail.com)
        ========================================================== */
-    const SCRIPT_URL = "YAHAN_APNA_WEB_APP_URL_PASTE_KAREIN";
-
     const rsvpForm = document.getElementById('rsvpForm');
     const rsvpSuccess = document.getElementById('rsvpSuccess');
     const rsvpSummary = document.getElementById('rsvpSummary');
-    const rsvpSubmitBtn = document.getElementById('rsvpSubmitBtn');
+    const fallbackMailLink = document.getElementById('fallbackMailLink');
 
-    rsvpForm.addEventListener('submit', async (e) => {
+    rsvpForm.addEventListener('submit', (e) => {
       e.preventDefault();
 
-      if (!SCRIPT_URL || SCRIPT_URL.includes("YAHAN_APNA_WEB_APP_URL")) {
-        alert("Please paste your Google Apps Script Web App URL in SCRIPT_URL first.");
-        return;
-      }
+      const name = document.getElementById('guestName').value.trim();
+      const eventChoice = document.getElementById('guestEvent').value;
+      const count = document.getElementById('guestCount').value;
+      const blessing = document.getElementById('guestBlessing').value.trim() || 'BarakAllahu Lakuma';
 
-      rsvpSubmitBtn.disabled = true;
-      rsvpSubmitBtn.textContent = 'Saving RSVP...';
+      const subject = `Wedding RSVP: ${name} (${count})`;
+      const bodyText =
+        `Assalamu Alaikum,\n\n` +
+        `New RSVP Confirmation for Arbaj & Kaussain's Wedding:\n\n` +
+        `Guest Name: ${name}\n` +
+        `Attending Event: ${eventChoice}\n` +
+        `Number of Guests: ${count}\n` +
+        `Dua / Message: ${blessing}\n`;
 
-      const payload = {
-        name: document.getElementById('guestName').value.trim(),
-        event: document.getElementById('guestEvent').value,
-        guests: document.getElementById('guestCount').value,
-        blessing: document.getElementById('guestBlessing').value.trim()
-      };
+      const mailtoUrl = `mailto:amanhakim037@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
 
-      try {
-        await fetch(SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
+      fallbackMailLink.href = mailtoUrl;
+      rsvpSummary.textContent = `Thank you, ${name}! Please click "Send" in your email app to complete your RSVP to amanhakim037@gmail.com.`;
+      rsvpForm.style.display = 'none';
+      rsvpSuccess.style.display = 'block';
+      burstConfetti();
 
-        rsvpSummary.textContent = `Thank you, ${payload.name}! Your RSVP (${payload.guests}) for ${payload.event} has been recorded. We look forward to welcoming you.`;
-        rsvpForm.style.display = 'none';
-        rsvpSuccess.style.display = 'block';
-        burstConfetti();
-      } catch (error) {
-        rsvpSubmitBtn.disabled = false;
-        rsvpSubmitBtn.textContent = 'Confirm Attendance';
-        alert('Unable to save RSVP. Please check your internet connection and try again.');
-      }
+      window.location.href = mailtoUrl;
     });
   </script>
 </body>
