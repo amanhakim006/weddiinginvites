@@ -1412,22 +1412,44 @@
     setInterval(updateCountdown, 1000);
 
     /* ==========================================================
-       8. RSVP FORM HANDLER
+       8. GOOGLE SHEET RSVP FORM HANDLER
        ========================================================== */
+    const SCRIPT_URL = "YAHAN_APNA_WEB_APP_URL_PASTE_KAREIN";
+
     const rsvpForm = document.getElementById('rsvpForm');
     const rsvpSuccess = document.getElementById('rsvpSuccess');
     const rsvpSummary = document.getElementById('rsvpSummary');
 
     rsvpForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('guestName').value.trim();
-      const eventChoice = document.getElementById('guestEvent').value;
-      const count = document.getElementById('guestCount').value;
+      const submitBtn = rsvpForm.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Saving RSVP...';
 
-      rsvpSummary.textContent = `Thank you, ${name}! Your RSVP (${count}) for ${eventChoice} has been recorded. We look forward to welcoming you.`;
-      rsvpForm.style.display = 'none';
-      rsvpSuccess.style.display = 'block';
-    });
+      const payload = {
+        name: document.getElementById('guestName').value.trim(),
+        event: document.getElementById('guestEvent').value,
+        guests: document.getElementById('guestCount').value,
+        blessing: document.getElementById('guestBlessing').value.trim()
+      };
+
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        rsvpSummary.textContent = `Thank you, ${payload.name}! Your RSVP (${payload.guests}) for ${payload.event} has been saved. We look forward to welcoming you.`;
+        rsvpForm.style.display = 'none';
+        rsvpSuccess.style.display = 'block';
+      })
+      .catch(() => {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Confirm Attendance';
+        alert('Network error. Please try again.');
+      });
+    });;
   </script>
 </body>
 </html>
