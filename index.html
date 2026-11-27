@@ -99,7 +99,6 @@
       overflow: hidden;
     }
 
-    /* Embossed Botanical Leaf Pattern */
     .door::before {
       content: "";
       position: absolute;
@@ -122,7 +121,6 @@
       box-shadow: inset 12px 0 28px rgba(0,0,0,0.28);
     }
 
-    /* Gold Vertical Trim & Inner Frame */
     .door-trim {
       position: absolute;
       top: 16px;
@@ -141,7 +139,6 @@
       transform: rotateY(112deg);
     }
 
-    /* Scalloped Center Plaque ("TAP TO OPEN") */
     .plaque-wrapper {
       position: absolute;
       top: 50%;
@@ -226,7 +223,6 @@
       overflow: hidden;
     }
 
-    /* Top Champagne Silk Valance & Side Drapes */
     .curtain-top {
       position: absolute;
       top: 0;
@@ -283,7 +279,6 @@
       transform: translateX(16px) skewX(4deg);
     }
 
-    /* Audio Control Pill */
     .audio-btn {
       position: fixed;
       top: 14px;
@@ -330,7 +325,6 @@
       font-style: italic;
     }
 
-    /* Family Lineage Blocks */
     .family-block {
       position: relative;
       z-index: 4;
@@ -381,7 +375,6 @@
       line-height: 1.1;
     }
 
-    /* Illustrated Garden Fountain & Floral Arch Vignette */
     .fountain-vignette {
       position: relative;
       margin: 22px auto 6px;
@@ -393,29 +386,43 @@
     }
 
     /* =========================================
-       3. SCROLL REVEAL ANIMATIONS
+       3. SCROLL & ENTRANCE ANIMATIONS
        ========================================= */
     .reveal-item {
       opacity: 0;
-      transform: translateY(26px);
-      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(28px) scale(0.98);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .reveal-item.is-visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
     }
 
     .reveal-delay-1 { transition-delay: 0.12s; }
     .reveal-delay-2 { transition-delay: 0.24s; }
     .reveal-delay-3 { transition-delay: 0.36s; }
 
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes shimmerGold {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .floating-ornament {
+      animation: floatSlow 4.2s ease-in-out infinite;
+    }
+
     /* =========================================
        4. SHARED SECTION STYLING
        ========================================= */
     .section-block {
-      padding: 36px 22px;
+      padding: 38px 22px;
       text-align: center;
       border-bottom: 1px solid rgba(198, 161, 91, 0.28);
       position: relative;
@@ -443,7 +450,7 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      margin: 0 auto 18px;
+      margin: 0 auto 20px;
       width: 180px;
     }
     .gold-ornament span {
@@ -460,18 +467,44 @@
     }
 
     /* =========================================
-       5. HEART GLITTER SCRATCH-TO-REVEAL CARD
+       5. SEPARATE HEART SCRATCH CARDS (WEDDING & RECEPTION)
        ========================================= */
     .scratch-section {
       background: linear-gradient(180deg, var(--champagne) 0%, #f1e8d8 100%);
     }
 
+    .dual-hearts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+
+    .scratch-card-box {
+      background: rgba(255, 253, 249, 0.78);
+      border: 1px solid rgba(198, 161, 91, 0.45);
+      border-radius: 20px;
+      padding: 20px 14px 22px;
+      box-shadow: 0 10px 26px rgba(79, 103, 78, 0.08);
+    }
+
+    .scratch-box-header {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sage-dark);
+      margin-bottom: 10px;
+    }
+
     .heart-stage {
       position: relative;
-      width: 276px;
-      height: 252px;
-      margin: 10px auto 16px;
-      filter: drop-shadow(0 12px 24px rgba(79, 103, 78, 0.22));
+      width: 246px;
+      height: 224px;
+      margin: 4px auto 10px;
+      filter: drop-shadow(0 10px 20px rgba(79, 103, 78, 0.22));
     }
 
     .heart-clip {
@@ -485,7 +518,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px 20px 34px;
+      padding: 22px 18px 30px;
     }
 
     .revealed-dates {
@@ -504,19 +537,19 @@
 
     .revealed-dates .rd-main {
       font-family: 'Cinzel Decorative', serif;
-      font-size: 1.26rem;
+      font-size: 1.32rem;
       font-weight: 700;
       color: var(--sage-dark);
-      margin: 4px 0 2px;
+      margin: 6px 0 4px;
     }
 
     .revealed-dates .rd-sub {
-      font-size: 0.92rem;
+      font-size: 0.96rem;
       color: var(--text-muted);
       font-weight: 600;
     }
 
-    #scratchCanvas {
+    .scratch-canvas {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -527,16 +560,16 @@
       transition: opacity 0.7s ease;
     }
 
-    #scratchCanvas.cleared {
+    .scratch-canvas.cleared {
       opacity: 0;
       pointer-events: none;
     }
 
     .scratch-hint {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-style: italic;
       color: var(--text-muted);
-      margin-bottom: 14px;
+      margin-top: 6px;
     }
 
     .btn-luxury {
@@ -544,13 +577,13 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 11px 22px;
+      padding: 12px 22px;
       border-radius: 999px;
       border: 1px solid var(--gold);
       background: linear-gradient(135deg, var(--sage-dark), #3d523b);
       color: #fffdf9;
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -565,11 +598,11 @@
       box-shadow: 0 12px 24px rgba(61, 82, 59, 0.34);
     }
 
-    .btn-outline-gold {
-      background: #fffdf9;
-      color: var(--sage-dark);
-      border: 1px solid var(--gold);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    .btn-gold-shimmer {
+      background: linear-gradient(110deg, #8c6a2b 15%, #c6a15b 45%, #8c6a2b 75%);
+      background-size: 200% auto;
+      animation: shimmerGold 3.8s linear infinite;
+      border-color: #f3dfb3;
     }
 
     /* =========================================
@@ -610,97 +643,82 @@
     }
 
     /* =========================================
-       7. PROGRAM TIMELINE & VENUES
+       7. DEDICATED SEPARATE SECTIONS FOR WEDDING & RECEPTION
        ========================================= */
-    .timeline-wrapper {
-      position: relative;
-      max-width: 400px;
-      margin: 12px auto 0;
-      text-align: left;
-      padding-left: 26px;
+    .wedding-section {
+      background: linear-gradient(180deg, #f6efe3 0%, #efe6d6 100%);
     }
 
-    .timeline-wrapper::before {
+    .reception-section {
+      background: linear-gradient(180deg, #e8efe6 0%, #f4efe6 100%);
+    }
+
+    .dedicated-event-card {
+      max-width: 400px;
+      margin: 0 auto;
+      background: #fffdf9;
+      border: 1.5px solid rgba(198, 161, 91, 0.55);
+      border-radius: 22px;
+      padding: 28px 22px;
+      box-shadow: 0 14px 34px rgba(79, 103, 78, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dedicated-event-card::before {
       content: "";
       position: absolute;
-      left: 8px;
-      top: 12px;
-      bottom: 12px;
-      width: 2px;
-      background: linear-gradient(180deg, var(--gold), var(--sage-mid), var(--gold));
-    }
-
-    .event-card {
-      position: relative;
-      background: #fffdf9;
-      border: 1px solid rgba(198, 161, 91, 0.45);
+      inset: 7px;
+      border: 1px solid rgba(198, 161, 91, 0.3);
       border-radius: 16px;
-      padding: 20px 18px;
-      margin-bottom: 22px;
-      box-shadow: 0 10px 26px rgba(79, 103, 78, 0.09);
+      pointer-events: none;
     }
 
-    .event-card:last-child {
-      margin-bottom: 0;
-    }
-
-    .event-dot {
-      position: absolute;
-      left: -24px;
-      top: 24px;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: var(--gold);
-      border: 3px solid var(--champagne);
-      box-shadow: 0 0 0 2px var(--sage-dark);
-    }
-
-    .event-badge {
+    .event-pill {
       display: inline-block;
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.62rem;
+      font-size: 0.64rem;
       font-weight: 600;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       color: #fffdf9;
       background: var(--sage-dark);
-      padding: 4px 11px;
+      padding: 5px 14px;
       border-radius: 999px;
-      margin-bottom: 8px;
+      margin-bottom: 14px;
     }
 
-    .event-name {
+    .detail-block {
+      background: var(--champagne);
+      border: 1px solid rgba(198, 161, 91, 0.32);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .detail-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 4px;
+    }
+
+    .detail-value {
       font-family: 'Cinzel Decorative', serif;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 700;
       color: var(--sage-dark);
-      margin-bottom: 8px;
+      line-height: 1.35;
     }
 
-    .event-detail {
-      font-size: 1.02rem;
-      line-height: 1.5;
+    .detail-subvalue {
+      font-size: 1.04rem;
       color: var(--text-dark);
-      margin-bottom: 6px;
-    }
-
-    .event-detail strong {
-      color: var(--gold-dark);
-      font-weight: 600;
-    }
-
-    .map-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .map-actions .btn-luxury {
-      flex: 1;
-      padding: 10px 14px;
-      font-size: 0.66rem;
+      margin-top: 3px;
+      line-height: 1.45;
     }
 
     /* =========================================
@@ -786,7 +804,7 @@
 </head>
 <body>
 
-  <!-- Hidden SVG Clip Path for Heart Scratch Card -->
+  <!-- Hidden SVG Clip Path for Heart Scratch Cards -->
   <svg width="0" height="0" style="position:absolute;">
     <defs>
       <clipPath id="heartClipPath" clipPathUnits="objectBoundingBox">
@@ -846,7 +864,7 @@
           beloved son of Mr. Jahangir Abdulrashid Hakim
         </div>
         <div class="person-name">ARBAJ</div>
-        <div class="person-degree">(B.Sc. Animation)</div>
+        <div class="person-degree">(Bsc.Animation)</div>
       </div>
 
       <div class="weds-script reveal-item reveal-delay-2">weds</div>
@@ -856,20 +874,17 @@
         <div class="lineage-label">Granddaughter of</div>
         <div class="lineage-names">
           Late Mubarak Ibrahim Shaikh (Gramsevak, Nira)<br>
-          daughter of Mr. Rafik Mubarak Shaikh (Ex. Grampanchayat Member)
+          Mr. Rafik Mubarak Shaikh (Ex. Grampanchayat Member)
         </div>
         <div class="person-name">KAUSSAIN</div>
-        <div class="person-degree">(M.A., B.Ed.)</div>
+        <div class="person-degree">(MA.B.Ed)</div>
       </div>
 
       <!-- Garden Fountain & Floral Arch Illustration -->
-      <div class="fountain-vignette reveal-item reveal-delay-3">
+      <div class="fountain-vignette floating-ornament reveal-item reveal-delay-3">
         <svg viewBox="0 0 280 160" width="270" height="155" xmlns="http://www.w3.org/2000/svg">
-          <!-- Soft Arch -->
           <path d="M40,145 A100,100 0 0,1 240,145" fill="none" stroke="#c6a15b" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.65"/>
-          <!-- Water Spray -->
           <path d="M140,42 Q122,22 108,48 M140,42 Q158,22 172,48 M140,42 Q130,15 120,38 M140,42 Q150,15 160,38" fill="none" stroke="#8fb3b8" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
-          <!-- Tiered Stone Fountain -->
           <ellipse cx="140" cy="52" rx="22" ry="6" fill="#dfd5c5" stroke="#b6a68e" stroke-width="1.2"/>
           <rect x="134" y="52" width="12" height="22" fill="#d5c8b4"/>
           <ellipse cx="140" cy="76" rx="42" ry="9" fill="#e6ddd0" stroke="#b6a68e" stroke-width="1.2"/>
@@ -877,7 +892,6 @@
           <rect x="131" y="88" width="18" height="26" fill="#d5c8b4"/>
           <ellipse cx="140" cy="116" rx="68" ry="12" fill="#ebe3d5" stroke="#b6a68e" stroke-width="1.3"/>
           <path d="M76,118 Q140,136 204,118 L194,132 Q140,145 86,132 Z" fill="#c7b8a1"/>
-          <!-- Botanical Leaves & Ivory/Peach Roses -->
           <g opacity="0.92">
             <ellipse cx="74" cy="126" rx="14" ry="7" transform="rotate(-25 74 126)" fill="#6d866a"/>
             <ellipse cx="206" cy="126" rx="14" ry="7" transform="rotate(25 206 126)" fill="#6d866a"/>
@@ -892,33 +906,52 @@
       </div>
     </section>
 
-    <!-- 3. INTERACTIVE HEART GLITTER SCRATCH CARD -->
+    <!-- 3. SEPARATE INTERACTIVE SCRATCH CARDS FOR WEDDING & RECEPTION DATES -->
     <section class="section-block scratch-section">
       <div class="reveal-item">
         <div class="section-kicker">Save The Dates</div>
-        <h2 class="section-title">Reveal Our Wedding Dates</h2>
+        <h2 class="section-title">Reveal The Celebration Dates</h2>
         <div class="gold-ornament"><span></span><i></i><span></span></div>
 
-        <div class="heart-stage">
-          <div class="heart-clip">
-            <div class="revealed-dates">
-              <div class="rd-tag">Nikah Ceremony</div>
-              <div class="rd-main">20th Dec 2026</div>
-              <div class="rd-sub">Sunday • 12:40 AM</div>
-              <div style="height:1px;width:90px;background:#c6a15b;margin:8px auto;"></div>
-              <div class="rd-tag">Dawat-e-Walima</div>
-              <div class="rd-main">22nd Dec 2026</div>
-              <div class="rd-sub">Tuesday • 7:00 PM</div>
+        <div class="dual-hearts-grid">
+          <!-- Scratch Heart 1: Nikah / Wedding Date -->
+          <div class="scratch-card-box reveal-item reveal-delay-1">
+            <div class="scratch-box-header">1. Nikah Ceremony Date</div>
+            <div class="heart-stage">
+              <div class="heart-clip">
+                <div class="revealed-dates">
+                  <div class="rd-tag">Sunday</div>
+                  <div class="rd-main">20th Dec 2026</div>
+                  <div class="rd-sub">Time: 12:40 AM</div>
+                </div>
+                <canvas class="scratch-canvas" id="scratchWedding" width="246" height="224" data-label="WEDDING DATE"></canvas>
+              </div>
             </div>
-            <canvas id="scratchCanvas" width="276" height="252"></canvas>
+            <p class="scratch-hint" id="statusWedding">Scratch the heart to reveal the Nikah date ✨</p>
+          </div>
+
+          <!-- Scratch Heart 2: Reception / Walima Date -->
+          <div class="scratch-card-box reveal-item reveal-delay-2">
+            <div class="scratch-box-header">2. Dawat-e-Walima Date</div>
+            <div class="heart-stage">
+              <div class="heart-clip">
+                <div class="revealed-dates">
+                  <div class="rd-tag">Tuesday</div>
+                  <div class="rd-main">22nd Dec 2026</div>
+                  <div class="rd-sub">7:00 PM to 10:00 PM</div>
+                </div>
+                <canvas class="scratch-canvas" id="scratchReception" width="246" height="224" data-label="RECEPTION DATE"></canvas>
+              </div>
+            </div>
+            <p class="scratch-hint" id="statusReception">Scratch the heart to reveal the Reception date ✨</p>
           </div>
         </div>
 
-        <p class="scratch-hint" id="scratchStatus">Rub the golden-sage glitter heart above to reveal the dates ✨</p>
-
-        <button type="button" class="btn-luxury" id="saveCalendarBtn">
-          📅 Save Dates to Calendar (.ics)
-        </button>
+        <div style="margin-top: 22px;">
+          <button type="button" class="btn-luxury" id="saveCalendarBtn">
+            📅 Save Both Dates to Calendar (.ics)
+          </button>
+        </div>
       </div>
     </section>
 
@@ -950,48 +983,65 @@
       </div>
     </section>
 
-    <!-- 5. PROGRAM TIMELINE & VENUE MAPS -->
-    <section class="section-block" style="background: linear-gradient(180deg, var(--champagne) 0%, #f4ecdf 100%);">
+    <!-- 5. SEPARATE SECTION: NIKAH CEREMONY (WEDDING DATE & LOCATION) -->
+    <section class="section-block wedding-section" id="wedding-details">
       <div class="reveal-item">
-        <div class="section-kicker">Wedding Itinerary</div>
-        <h2 class="section-title">Events &amp; Venues</h2>
+        <div class="section-kicker">Part I • Sacred Union</div>
+        <h2 class="section-title">Nikah Ceremony</h2>
         <div class="gold-ornament"><span></span><i></i><span></span></div>
-      </div>
 
-      <div class="timeline-wrapper">
-        <!-- Event 1: Nikah Ceremony -->
-        <article class="event-card reveal-item reveal-delay-1">
-          <div class="event-dot"></div>
-          <span class="event-badge">Event 01 • Nikah</span>
-          <h3 class="event-name">Nikah Ceremony</h3>
-          <p class="event-detail"><strong>Date:</strong> Sunday, 20th December 2026</p>
-          <p class="event-detail"><strong>Time:</strong> 12:40 AM</p>
-          <p class="event-detail"><strong>Venue:</strong> Bramhachaitanya Mangal Karyalaya, Nira-Baramati Road, Nimbut</p>
-          <div class="map-actions">
-            <a class="btn-luxury" href="https://maps.app.goo.gl/542t3An4rvKQqYdq7" target="_blank" rel="noopener noreferrer">
-              📍 Open Wedding Location
-            </a>
-          </div>
-        </article>
+        <div class="dedicated-event-card">
+          <span class="event-pill">Wedding Date &amp; Venue</span>
 
-        <!-- Event 2: Dawat-e-Walima -->
-        <article class="event-card reveal-item reveal-delay-2">
-          <div class="event-dot"></div>
-          <span class="event-badge">Event 02 • Reception</span>
-          <h3 class="event-name">Dawat-e-Walima (Reception &amp; Dinner)</h3>
-          <p class="event-detail"><strong>Date:</strong> Tuesday, 22nd December 2026</p>
-          <p class="event-detail"><strong>Time:</strong> 7:00 PM to 10:00 PM</p>
-          <p class="event-detail"><strong>Venue:</strong> Shivratna Mangal Karyalaya, Tadwale Road, Koregaon</p>
-          <div class="map-actions">
-            <a class="btn-luxury" href="https://maps.app.goo.gl/RUJAyzAxEB9p7yro7" target="_blank" rel="noopener noreferrer">
-              📍 Open Reception Location
-            </a>
+          <div class="detail-block">
+            <div class="detail-label">Date &amp; Time</div>
+            <div class="detail-value">Sunday, 20th December 2026</div>
+            <div class="detail-subvalue">Time: 12:40 AM</div>
           </div>
-        </article>
+
+          <div class="detail-block">
+            <div class="detail-label">Wedding Location</div>
+            <div class="detail-value">Bramhachaitanya Mangal Karyalaya</div>
+            <div class="detail-subvalue">Nira-Baramati Road, Nimbut</div>
+          </div>
+
+          <a class="btn-luxury btn-gold-shimmer" href="https://maps.app.goo.gl/542t3An4rvKQqYdq7" target="_blank" rel="noopener noreferrer" style="width:100%; margin-top:6px;">
+            📍 View Wedding Location on Google Maps
+          </a>
+        </div>
       </div>
     </section>
 
-    <!-- 6. RSVP & BLESSINGS -->
+    <!-- 6. SEPARATE SECTION: DAWAT-E-WALIMA (RECEPTION DATE & LOCATION) -->
+    <section class="section-block reception-section" id="reception-details">
+      <div class="reveal-item">
+        <div class="section-kicker">Part II • Celebration Feast</div>
+        <h2 class="section-title">Dawat-e-Walima</h2>
+        <div class="gold-ornament"><span></span><i></i><span></span></div>
+
+        <div class="dedicated-event-card">
+          <span class="event-pill">Reception &amp; Dinner</span>
+
+          <div class="detail-block">
+            <div class="detail-label">Date &amp; Time</div>
+            <div class="detail-value">Tuesday, 22nd December 2026</div>
+            <div class="detail-subvalue">Time: 7:00 PM to 10:00 PM</div>
+          </div>
+
+          <div class="detail-block">
+            <div class="detail-label">Reception Location</div>
+            <div class="detail-value">Shivratna Mangal Karyalaya</div>
+            <div class="detail-subvalue">Tadwale Road, Koregaon</div>
+          </div>
+
+          <a class="btn-luxury" href="https://maps.app.goo.gl/RUJAyzAxEB9p7yro7" target="_blank" rel="noopener noreferrer" style="width:100%; margin-top:6px;">
+            📍 View Reception Location on Google Maps
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. RSVP & BLESSINGS -->
     <section class="section-block">
       <div class="reveal-item">
         <div class="section-kicker">Be A Part Of Our Joy</div>
@@ -1059,7 +1109,7 @@
         if (audioCtx.state === 'suspended') {
           audioCtx.resume();
         }
-        const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+        const notes = [523.25, 659.25, 783.99, 1046.50];
         notes.forEach((freq, idx) => {
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
@@ -1073,9 +1123,7 @@
           osc.start(audioCtx.currentTime + idx * 0.14);
           osc.stop(audioCtx.currentTime + idx * 0.14 + 1.45);
         });
-      } catch (e) {
-        // Audio blocked until gesture
-      }
+      } catch (e) {}
     }
 
     const audioToggle = document.getElementById('audioToggle');
@@ -1130,7 +1178,7 @@
     window.addEventListener('resize', resizeAmbient);
     resizeAmbient();
 
-    for (let i = 0; i < 28; i++) {
+    for (let i = 0; i < 32; i++) {
       particles.push({
         x: Math.random() * ambientCanvas.width,
         y: Math.random() * ambientCanvas.height,
@@ -1165,85 +1213,6 @@
     }
     animateAmbient();
 
-    /* ==========================================================
-       5. INTERACTIVE HEART GLITTER SCRATCH CARD
-       ========================================================== */
-    const scratchCanvas = document.getElementById('scratchCanvas');
-    const sCtx = scratchCanvas.getContext('2d');
-    const scratchStatus = document.getElementById('scratchStatus');
-    let isDrawing = false;
-    let isRevealed = false;
-
-    function initScratchFoil() {
-      const w = scratchCanvas.width;
-      const h = scratchCanvas.height;
-
-      const grad = sCtx.createLinearGradient(0, 0, w, h);
-      grad.addColorStop(0, '#5a7459');
-      grad.addColorStop(0.5, '#c6a15b');
-      grad.addColorStop(1, '#4f674e');
-      sCtx.fillStyle = grad;
-      sCtx.fillRect(0, 0, w, h);
-
-      // Shimmering glitter specks
-      for (let i = 0; i < 650; i++) {
-        const gx = Math.random() * w;
-        const gy = Math.random() * h;
-        const gr = Math.random() * 1.9 + 0.5;
-        sCtx.fillStyle = Math.random() > 0.35
-          ? 'rgba(255, 248, 225, 0.72)'
-          : 'rgba(235, 205, 135, 0.85)';
-        sCtx.beginPath();
-        sCtx.arc(gx, gy, gr, 0, Math.PI * 2);
-        sCtx.fill();
-      }
-
-      // Prompt text on foil
-      sCtx.fillStyle = '#fffdf9';
-      sCtx.font = '600 13px Montserrat, sans-serif';
-      sCtx.textAlign = 'center';
-      sCtx.fillText('SCRATCH HERE', w / 2, h / 2 - 4);
-      sCtx.font = 'italic 14px "Cormorant Garamond", serif';
-      sCtx.fillText('to unveil the dates', w / 2, h / 2 + 16);
-    }
-    initScratchFoil();
-
-    function getPointerPos(e) {
-      const rect = scratchCanvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      return {
-        x: ((clientX - rect.left) / rect.width) * scratchCanvas.width,
-        y: ((clientY - rect.top) / rect.height) * scratchCanvas.height
-      };
-    }
-
-    function scratchAt(pos) {
-      if (isRevealed) return;
-      sCtx.globalCompositeOperation = 'destination-out';
-      sCtx.beginPath();
-      sCtx.arc(pos.x, pos.y, 24, 0, Math.PI * 2);
-      sCtx.fill();
-      checkScratchProgress();
-    }
-
-    function checkScratchProgress() {
-      if (isRevealed) return;
-      const imgData = sCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
-      let cleared = 0;
-      const total = imgData.length / 4;
-      for (let i = 3; i < imgData.length; i += 32) {
-        if (imgData[i] === 0) cleared++;
-      }
-      if (cleared / (total / 8) > 0.42) {
-        isRevealed = true;
-        scratchCanvas.classList.add('cleared');
-        scratchStatus.textContent = 'Alhamdulillah! Save the dates below & join us in our celebration.';
-        playGentleChime();
-        burstConfetti();
-      }
-    }
-
     function burstConfetti() {
       for (let i = 0; i < 36; i++) {
         particles.push({
@@ -1258,13 +1227,97 @@
       }
     }
 
-    scratchCanvas.addEventListener('mousedown', (e) => { isDrawing = true; scratchAt(getPointerPos(e)); });
-    window.addEventListener('mouseup', () => { isDrawing = false; });
-    scratchCanvas.addEventListener('mousemove', (e) => { if (isDrawing) scratchAt(getPointerPos(e)); });
+    /* ==========================================================
+       5. DUAL HEART SCRATCH CARDS (WEDDING & RECEPTION)
+       ========================================================== */
+    function setupScratchHeart(canvasId, statusId, revealedMessage) {
+      const canvas = document.getElementById(canvasId);
+      const statusEl = document.getElementById(statusId);
+      const ctx = canvas.getContext('2d');
+      const label = canvas.getAttribute('data-label') || 'SCRATCH HERE';
+      let isDrawing = false;
+      let isRevealed = false;
 
-    scratchCanvas.addEventListener('touchstart', (e) => { isDrawing = true; scratchAt(getPointerPos(e)); }, { passive: true });
-    scratchCanvas.addEventListener('touchend', () => { isDrawing = false; });
-    scratchCanvas.addEventListener('touchmove', (e) => { if (isDrawing) scratchAt(getPointerPos(e)); }, { passive: true });
+      const w = canvas.width;
+      const h = canvas.height;
+
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, '#5a7459');
+      grad.addColorStop(0.5, '#c6a15b');
+      grad.addColorStop(1, '#4f674e');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      for (let i = 0; i < 550; i++) {
+        const gx = Math.random() * w;
+        const gy = Math.random() * h;
+        const gr = Math.random() * 1.8 + 0.5;
+        ctx.fillStyle = Math.random() > 0.35
+          ? 'rgba(255, 248, 225, 0.72)'
+          : 'rgba(235, 205, 135, 0.85)';
+        ctx.beginPath();
+        ctx.arc(gx, gy, gr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = '#fffdf9';
+      ctx.font = '600 12px Montserrat, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(label, w / 2, h / 2 - 4);
+      ctx.font = 'italic 14px "Cormorant Garamond", serif';
+      ctx.fillText('scratch to unveil', w / 2, h / 2 + 16);
+
+      function getPointerPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: ((clientX - rect.left) / rect.width) * canvas.width,
+          y: ((clientY - rect.top) / rect.height) * canvas.height
+        };
+      }
+
+      function scratchAt(pos) {
+        if (isRevealed) return;
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 22, 0, Math.PI * 2);
+        ctx.fill();
+
+        const imgData = ctx.getImageData(0, 0, w, h).data;
+        let cleared = 0;
+        const total = imgData.length / 4;
+        for (let i = 3; i < imgData.length; i += 32) {
+          if (imgData[i] === 0) cleared++;
+        }
+        if (cleared / (total / 8) > 0.40) {
+          isRevealed = true;
+          canvas.classList.add('cleared');
+          statusEl.textContent = revealedMessage;
+          playGentleChime();
+          burstConfetti();
+        }
+      }
+
+      canvas.addEventListener('mousedown', (e) => { isDrawing = true; scratchAt(getPointerPos(e)); });
+      window.addEventListener('mouseup', () => { isDrawing = false; });
+      canvas.addEventListener('mousemove', (e) => { if (isDrawing) scratchAt(getPointerPos(e)); });
+
+      canvas.addEventListener('touchstart', (e) => { isDrawing = true; scratchAt(getPointerPos(e)); }, { passive: true });
+      canvas.addEventListener('touchend', () => { isDrawing = false; });
+      canvas.addEventListener('touchmove', (e) => { if (isDrawing) scratchAt(getPointerPos(e)); }, { passive: true });
+    }
+
+    setupScratchHeart(
+      'scratchWedding',
+      'statusWedding',
+      'Nikah Ceremony: Sunday, 20th December 2026 at 12:40 AM'
+    );
+    setupScratchHeart(
+      'scratchReception',
+      'statusReception',
+      'Dawat-e-Walima: Tuesday, 22nd December 2026 from 7:00 PM to 10:00 PM'
+    );
 
     /* ==========================================================
        6. SAVE TO CALENDAR (.ICS DOWNLOAD)
