@@ -43,7 +43,6 @@
       overflow-x: hidden;
     }
 
-    /* Mobile-first Luxury Card Container */
     .invitation-shell {
       position: relative;
       width: 100%;
@@ -54,7 +53,6 @@
       overflow: hidden;
     }
 
-    /* Ambient Floating Petals / Sparkles Canvas */
     #ambientCanvas {
       position: fixed;
       top: 0;
@@ -283,7 +281,6 @@
       transform: translateX(16px) skewX(4deg);
     }
 
-    /* Music Control Pill */
     .audio-btn {
       position: fixed;
       top: 14px;
@@ -499,7 +496,7 @@
     }
 
     /* =========================================
-       5. HEART GLITTER SCRATCH CARDS (1ST: WEDDING, 2ND: RECEPTION)
+       5. HEART GLITTER SCRATCH CARDS
        ========================================= */
     .scratch-section {
       background: linear-gradient(180deg, var(--champagne) 0%, #f1e8d8 100%);
@@ -623,12 +620,17 @@
       text-decoration: none;
       cursor: pointer;
       box-shadow: 0 10px 22px rgba(53, 73, 52, 0.25);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
     }
 
-    .btn-luxury:hover {
+    .btn-luxury:hover:not(:disabled) {
       transform: translateY(-2px);
       box-shadow: 0 14px 28px rgba(53, 73, 52, 0.34);
+    }
+
+    .btn-luxury:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
     }
 
     .btn-gold-shimmer {
@@ -794,7 +796,7 @@
     .form-control {
       width: 100%;
       padding: 11px 14px;
-      border-radius: 12px;
+      border-radius: 12px; https://script.google.com/macros/s/AKfycbzlkLVw0zjMOxt3BTrMJzX9VJsCeG2v-DDwN9rykpGvRGQf2KORSB8s75LEv8crzs91/exec
       border: 1px solid rgba(198, 161, 91, 0.55);
       background: var(--champagne);
       font-family: 'Cormorant Garamond', serif;
@@ -822,7 +824,6 @@
       margin-bottom: 8px;
     }
 
-    /* Footer */
     .footer-note {
       padding: 32px 20px 42px;
       text-align: center;
@@ -1123,7 +1124,7 @@
             <label for="guestBlessing">Dua / Message for Arbaj &amp; Kaussain</label>
             <textarea class="form-control" id="guestBlessing" rows="2" placeholder="BarakAllahu Lakuma..."></textarea>
           </div>
-          <button type="submit" class="btn-luxury" style="width:100%;">Confirm Attendance</button>
+          <button type="submit" class="btn-luxury" id="rsvpSubmitBtn" style="width:100%;">Confirm Attendance</button>
         </form>
 
         <div class="rsvp-form rsvp-success" id="rsvpSuccess">
@@ -1412,19 +1413,25 @@
     setInterval(updateCountdown, 1000);
 
     /* ==========================================================
-       8. GOOGLE SHEET RSVP FORM HANDLER
+       8. GOOGLE SHEETS ("Untitled spreadsheet") RSVP HANDLER
        ========================================================== */
     const SCRIPT_URL = "YAHAN_APNA_WEB_APP_URL_PASTE_KAREIN";
 
     const rsvpForm = document.getElementById('rsvpForm');
     const rsvpSuccess = document.getElementById('rsvpSuccess');
     const rsvpSummary = document.getElementById('rsvpSummary');
+    const rsvpSubmitBtn = document.getElementById('rsvpSubmitBtn');
 
-    rsvpForm.addEventListener('submit', (e) => {
+    rsvpForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const submitBtn = rsvpForm.querySelector('button[type="submit"]');
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Saving RSVP...';
+
+      if (!SCRIPT_URL || SCRIPT_URL.includes("YAHAN_APNA_WEB_APP_URL")) {
+        alert("Please paste your Google Apps Script Web App URL in SCRIPT_URL first.");
+        return;
+      }
+
+      rsvpSubmitBtn.disabled = true;
+      rsvpSubmitBtn.textContent = 'Saving RSVP...';
 
       const payload = {
         name: document.getElementById('guestName').value.trim(),
@@ -1433,23 +1440,24 @@
         blessing: document.getElementById('guestBlessing').value.trim()
       };
 
-      fetch(SCRIPT_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      })
-      .then(() => {
-        rsvpSummary.textContent = `Thank you, ${payload.name}! Your RSVP (${payload.guests}) for ${payload.event} has been saved. We look forward to welcoming you.`;
+      try {
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        rsvpSummary.textContent = `Thank you, ${payload.name}! Your RSVP (${payload.guests}) for ${payload.event} has been recorded. We look forward to welcoming you.`;
         rsvpForm.style.display = 'none';
         rsvpSuccess.style.display = 'block';
-      })
-      .catch(() => {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Confirm Attendance';
-        alert('Network error. Please try again.');
-      });
-    });;
+        burstConfetti();
+      } catch (error) {
+        rsvpSubmitBtn.disabled = false;
+        rsvpSubmitBtn.textContent = 'Confirm Attendance';
+        alert('Unable to save RSVP. Please check your internet connection and try again.');
+      }
+    });
   </script>
 </body>
 </html>
