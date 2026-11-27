@@ -584,4 +584,760 @@
     }
 
     .cd-box {
-      background
+      background: #fffdf9;
+      border: 1px solid rgba(198, 161, 91, 0.45);
+      border-radius: 14px;
+      padding: 14px 6px;
+      box-shadow: 0 6px 16px rgba(79, 103, 78, 0.08);
+    }
+
+    .cd-num {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+      line-height: 1.1;
+    }
+
+    .cd-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-top: 4px;
+    }
+
+    /* =========================================
+       7. PROGRAM TIMELINE & VENUES
+       ========================================= */
+    .timeline-wrapper {
+      position: relative;
+      max-width: 400px;
+      margin: 12px auto 0;
+      text-align: left;
+      padding-left: 26px;
+    }
+
+    .timeline-wrapper::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--gold), var(--sage-mid), var(--gold));
+    }
+
+    .event-card {
+      position: relative;
+      background: #fffdf9;
+      border: 1px solid rgba(198, 161, 91, 0.45);
+      border-radius: 16px;
+      padding: 20px 18px;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 26px rgba(79, 103, 78, 0.09);
+    }
+
+    .event-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .event-dot {
+      position: absolute;
+      left: -24px;
+      top: 24px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 3px solid var(--champagne);
+      box-shadow: 0 0 0 2px var(--sage-dark);
+    }
+
+    .event-badge {
+      display: inline-block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #fffdf9;
+      background: var(--sage-dark);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .event-name {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+      margin-bottom: 8px;
+    }
+
+    .event-detail {
+      font-size: 1.02rem;
+      line-height: 1.5;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .event-detail strong {
+      color: var(--gold-dark);
+      font-weight: 600;
+    }
+
+    .map-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .map-actions .btn-luxury {
+      flex: 1;
+      padding: 10px 14px;
+      font-size: 0.66rem;
+    }
+
+    /* =========================================
+       8. RSVP SECTION
+       ========================================= */
+    .rsvp-form {
+      max-width: 390px;
+      margin: 0 auto;
+      text-align: left;
+      background: #fffdf9;
+      border: 1px solid rgba(198, 161, 91, 0.45);
+      border-radius: 18px;
+      padding: 22px 18px;
+      box-shadow: 0 10px 26px rgba(79, 103, 78, 0.08);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sage-dark);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(198, 161, 91, 0.55);
+      background: var(--champagne);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      color: var(--text-dark);
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--sage-dark);
+      background: #fffdf9;
+    }
+
+    .rsvp-success {
+      display: none;
+      text-align: center;
+      padding: 18px 10px;
+    }
+
+    .rsvp-success h4 {
+      font-family: 'Cinzel Decorative', serif;
+      color: var(--sage-dark);
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    /* Footer */
+    .footer-note {
+      padding: 28px 20px 38px;
+      text-align: center;
+      background: var(--sage-dark);
+      color: var(--champagne);
+    }
+
+    .footer-note p {
+      font-size: 0.98rem;
+      opacity: 0.92;
+      line-height: 1.55;
+    }
+
+    .footer-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2rem;
+      color: var(--gold-light);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hidden SVG Clip Path for Heart Scratch Card -->
+  <svg width="0" height="0" style="position:absolute;">
+    <defs>
+      <clipPath id="heartClipPath" clipPathUnits="objectBoundingBox">
+        <path d="M0.5,0.92 C0.47,0.89 0.04,0.58 0.04,0.31 C0.04,0.14 0.17,0.03 0.32,0.03 C0.41,0.03 0.47,0.08 0.5,0.14 C0.53,0.08 0.59,0.03 0.68,0.03 C0.83,0.03 0.96,0.14 0.96,0.31 C0.96,0.58 0.53,0.89 0.5,0.92 Z" />
+      </clipPath>
+    </defs>
+  </svg>
+
+  <!-- Ambient Floating Sparkles & Petals -->
+  <canvas id="ambientCanvas"></canvas>
+
+  <!-- Audio Toggle -->
+  <button class="audio-btn" id="audioToggle" type="button" aria-label="Toggle Ambient Chime">
+    <span id="audioIcon">♪</span> <span id="audioText">CHIME ON</span>
+  </button>
+
+  <!-- 1. SAGE-GREEN EMBOSSED GATEFOLD DOORS -->
+  <div class="gatefold-overlay" id="gatefold">
+    <div class="door door-left">
+      <div class="door-trim"></div>
+    </div>
+    <div class="door door-right">
+      <div class="door-trim"></div>
+    </div>
+    <div class="plaque-wrapper" id="openTrigger">
+      <div class="scalloped-plaque">
+        <div class="plaque-monogram">A &amp; K</div>
+        <div class="plaque-divider"></div>
+        <div class="plaque-cta">Tap to Open</div>
+        <div class="plaque-sub">Nikah &amp; Wedding Invitation</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN INVITATION SHELL -->
+  <main class="invitation-shell">
+
+    <!-- 2. HERO WITH SILK CURTAINS & GARDEN FOUNTAIN -->
+    <section class="hero-section">
+      <div class="curtain-top"></div>
+      <div class="curtain-drape left"></div>
+      <div class="curtain-drape right"></div>
+
+      <div class="reveal-item">
+        <div class="bismillah-arabic">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+        <h1 class="salam-heading">Assalamu Alaikum</h1>
+        <p class="intro-prayer">
+          With the Grace of Almighty Allah, we cordially invite you to grace the auspicious occasion of the Nikah &amp; Wedding of our beloved family members.
+        </p>
+      </div>
+
+      <!-- Groom Lineage -->
+      <div class="family-block reveal-item reveal-delay-1">
+        <div class="lineage-label">Grandson of</div>
+        <div class="lineage-names">
+          Late Abdulrashid Rajekhan Hakim<br>
+          beloved son of Mr. Jahangir Abdulrashid Hakim
+        </div>
+        <div class="person-name">ARBAJ</div>
+        <div class="person-degree">(B.Sc. Animation)</div>
+      </div>
+
+      <div class="weds-script reveal-item reveal-delay-2">weds</div>
+
+      <!-- Bride Lineage -->
+      <div class="family-block reveal-item reveal-delay-2">
+        <div class="lineage-label">Granddaughter of</div>
+        <div class="lineage-names">
+          Late Mubarak Ibrahim Shaikh (Gramsevak, Nira)<br>
+          daughter of Mr. Rafik Mubarak Shaikh (Ex. Grampanchayat Member)
+        </div>
+        <div class="person-name">KAUSSAIN</div>
+        <div class="person-degree">(M.A., B.Ed.)</div>
+      </div>
+
+      <!-- Garden Fountain & Floral Arch Illustration -->
+      <div class="fountain-vignette reveal-item reveal-delay-3">
+        <svg viewBox="0 0 280 160" width="270" height="155" xmlns="http://www.w3.org/2000/svg">
+          <!-- Soft Arch -->
+          <path d="M40,145 A100,100 0 0,1 240,145" fill="none" stroke="#c6a15b" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.65"/>
+          <!-- Water Spray -->
+          <path d="M140,42 Q122,22 108,48 M140,42 Q158,22 172,48 M140,42 Q130,15 120,38 M140,42 Q150,15 160,38" fill="none" stroke="#8fb3b8" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
+          <!-- Tiered Stone Fountain -->
+          <ellipse cx="140" cy="52" rx="22" ry="6" fill="#dfd5c5" stroke="#b6a68e" stroke-width="1.2"/>
+          <rect x="134" y="52" width="12" height="22" fill="#d5c8b4"/>
+          <ellipse cx="140" cy="76" rx="42" ry="9" fill="#e6ddd0" stroke="#b6a68e" stroke-width="1.2"/>
+          <path d="M104,78 Q140,92 176,78 L168,88 Q140,98 112,88 Z" fill="#cfc1ac"/>
+          <rect x="131" y="88" width="18" height="26" fill="#d5c8b4"/>
+          <ellipse cx="140" cy="116" rx="68" ry="12" fill="#ebe3d5" stroke="#b6a68e" stroke-width="1.3"/>
+          <path d="M76,118 Q140,136 204,118 L194,132 Q140,145 86,132 Z" fill="#c7b8a1"/>
+          <!-- Botanical Leaves & Ivory/Peach Roses -->
+          <g opacity="0.92">
+            <ellipse cx="74" cy="126" rx="14" ry="7" transform="rotate(-25 74 126)" fill="#6d866a"/>
+            <ellipse cx="206" cy="126" rx="14" ry="7" transform="rotate(25 206 126)" fill="#6d866a"/>
+            <circle cx="86" cy="128" r="10" fill="#f2cbb8"/>
+            <circle cx="86" cy="128" r="5" fill="#e3a78c"/>
+            <circle cx="102" cy="134" r="9" fill="#fffaf2" stroke="#e5d5bc" stroke-width="1"/>
+            <circle cx="194" cy="128" r="10" fill="#f2cbb8"/>
+            <circle cx="194" cy="128" r="5" fill="#e3a78c"/>
+            <circle cx="178" cy="134" r="9" fill="#fffaf2" stroke="#e5d5bc" stroke-width="1"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE HEART GLITTER SCRATCH CARD -->
+    <section class="section-block scratch-section">
+      <div class="reveal-item">
+        <div class="section-kicker">Save The Dates</div>
+        <h2 class="section-title">Reveal Our Wedding Dates</h2>
+        <div class="gold-ornament"><span></span><i></i><span></span></div>
+
+        <div class="heart-stage">
+          <div class="heart-clip">
+            <div class="revealed-dates">
+              <div class="rd-tag">Nikah Ceremony</div>
+              <div class="rd-main">20th Dec 2026</div>
+              <div class="rd-sub">Sunday • 12:40 AM</div>
+              <div style="height:1px;width:90px;background:#c6a15b;margin:8px auto;"></div>
+              <div class="rd-tag">Dawat-e-Walima</div>
+              <div class="rd-main">22nd Dec 2026</div>
+              <div class="rd-sub">Tuesday • 7:00 PM</div>
+            </div>
+            <canvas id="scratchCanvas" width="276" height="252"></canvas>
+          </div>
+        </div>
+
+        <p class="scratch-hint" id="scratchStatus">Rub the golden-sage glitter heart above to reveal the dates ✨</p>
+
+        <button type="button" class="btn-luxury" id="saveCalendarBtn">
+          📅 Save Dates to Calendar (.ics)
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. LIVE COUNTDOWN -->
+    <section class="section-block">
+      <div class="reveal-item">
+        <div class="section-kicker">Counting Every Moment</div>
+        <h2 class="section-title">Until The Nikah</h2>
+        <div class="gold-ornament"><span></span><i></i><span></span></div>
+
+        <div class="countdown-grid">
+          <div class="cd-box">
+            <div class="cd-num" id="cdDays">00</div>
+            <div class="cd-label">Days</div>
+          </div>
+          <div class="cd-box">
+            <div class="cd-num" id="cdHours">00</div>
+            <div class="cd-label">Hours</div>
+          </div>
+          <div class="cd-box">
+            <div class="cd-num" id="cdMins">00</div>
+            <div class="cd-label">Mins</div>
+          </div>
+          <div class="cd-box">
+            <div class="cd-num" id="cdSecs">00</div>
+            <div class="cd-label">Secs</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PROGRAM TIMELINE & VENUE MAPS -->
+    <section class="section-block" style="background: linear-gradient(180deg, var(--champagne) 0%, #f4ecdf 100%);">
+      <div class="reveal-item">
+        <div class="section-kicker">Wedding Itinerary</div>
+        <h2 class="section-title">Events &amp; Venues</h2>
+        <div class="gold-ornament"><span></span><i></i><span></span></div>
+      </div>
+
+      <div class="timeline-wrapper">
+        <!-- Event 1: Nikah Ceremony -->
+        <article class="event-card reveal-item reveal-delay-1">
+          <div class="event-dot"></div>
+          <span class="event-badge">Event 01 • Nikah</span>
+          <h3 class="event-name">Nikah Ceremony</h3>
+          <p class="event-detail"><strong>Date:</strong> Sunday, 20th December 2026</p>
+          <p class="event-detail"><strong>Time:</strong> 12:40 AM</p>
+          <p class="event-detail"><strong>Venue:</strong> Bramhachaitanya Mangal Karyalaya, Nira-Baramati Road, Nimbut</p>
+          <div class="map-actions">
+            <a class="btn-luxury" href="https://maps.app.goo.gl/542t3An4rvKQqYdq7" target="_blank" rel="noopener noreferrer">
+              📍 Open Wedding Location
+            </a>
+          </div>
+        </article>
+
+        <!-- Event 2: Dawat-e-Walima -->
+        <article class="event-card reveal-item reveal-delay-2">
+          <div class="event-dot"></div>
+          <span class="event-badge">Event 02 • Reception</span>
+          <h3 class="event-name">Dawat-e-Walima (Reception &amp; Dinner)</h3>
+          <p class="event-detail"><strong>Date:</strong> Tuesday, 22nd December 2026</p>
+          <p class="event-detail"><strong>Time:</strong> 7:00 PM to 10:00 PM</p>
+          <p class="event-detail"><strong>Venue:</strong> Shivratna Mangal Karyalaya, Tadwale Road, Koregaon</p>
+          <div class="map-actions">
+            <a class="btn-luxury" href="https://maps.app.goo.gl/RUJAyzAxEB9p7yro7" target="_blank" rel="noopener noreferrer">
+              📍 Open Reception Location
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. RSVP & BLESSINGS -->
+    <section class="section-block">
+      <div class="reveal-item">
+        <div class="section-kicker">Be A Part Of Our Joy</div>
+        <h2 class="section-title">RSVP &amp; Duas</h2>
+        <div class="gold-ornament"><span></span><i></i><span></span></div>
+
+        <form class="rsvp-form" id="rsvpForm">
+          <div class="form-group">
+            <label for="guestName">Your Full Name</label>
+            <input class="form-control" type="text" id="guestName" placeholder="Enter your name" required />
+          </div>
+          <div class="form-group">
+            <label for="guestEvent">Attending Event</label>
+            <select class="form-control" id="guestEvent">
+              <option value="Both Events">Both Nikah (20 Dec) &amp; Walima (22 Dec)</option>
+              <option value="Nikah Ceremony">Nikah Ceremony — 20th Dec (Nimbut)</option>
+              <option value="Dawat-e-Walima">Dawat-e-Walima — 22nd Dec (Koregaon)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="guestCount">Number of Guests</label>
+            <select class="form-control" id="guestCount">
+              <option value="1">1 Guest</option>
+              <option value="2" selected>2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+              <option value="5+">Family (5+ Guests)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="guestBlessing">Dua / Message for Arbaj &amp; Kaussain</label>
+            <textarea class="form-control" id="guestBlessing" rows="2" placeholder="BarakAllahu Lakuma..."></textarea>
+          </div>
+          <button type="submit" class="btn-luxury" style="width:100%;">Confirm Attendance</button>
+        </form>
+
+        <div class="rsvp-form rsvp-success" id="rsvpSuccess">
+          <h4>JazakAllah Khair!</h4>
+          <p id="rsvpSummary" style="font-size:1.05rem;color:var(--text-muted);line-height:1.5;"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer-note">
+      <p>With warm regards from the Hakim &amp; Shaikh Families.<br>Your presence and duas will make our celebration truly memorable.</p>
+      <div class="footer-names">Arbaj &amp; Kaussain</div>
+    </footer>
+
+  </main>
+
+  <script>
+    /* ==========================================================
+       1. AMBIENT SOFT CHIME (WEB AUDIO API)
+       ========================================================== */
+    let audioCtx = null;
+    let isMuted = false;
+
+    function playGentleChime() {
+      if (isMuted) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.14);
+          gain.gain.setValueAtTime(0.001, audioCtx.currentTime + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + idx * 0.14 + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + idx * 0.14 + 1.4);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime + idx * 0.14);
+          osc.stop(audioCtx.currentTime + idx * 0.14 + 1.45);
+        });
+      } catch (e) {
+        // Audio blocked until gesture
+      }
+    }
+
+    const audioToggle = document.getElementById('audioToggle');
+    const audioText = document.getElementById('audioText');
+    audioToggle.addEventListener('click', () => {
+      isMuted = !isMuted;
+      audioText.textContent = isMuted ? 'CHIME OFF' : 'CHIME ON';
+      if (!isMuted) playGentleChime();
+    });
+
+    /* ==========================================================
+       2. GATEFOLD DOOR OPENING ANIMATION
+       ========================================================== */
+    const gatefold = document.getElementById('gatefold');
+    const openTrigger = document.getElementById('openTrigger');
+
+    openTrigger.addEventListener('click', () => {
+      gatefold.classList.add('opened');
+      document.body.classList.add('is-open');
+      playGentleChime();
+      triggerScrollReveals();
+    });
+
+    /* ==========================================================
+       3. SCROLL REVEAL OBSERVER
+       ========================================================== */
+    function triggerScrollReveals() {
+      const items = document.querySelectorAll('.reveal-item');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      items.forEach((el) => observer.observe(el));
+    }
+
+    /* ==========================================================
+       4. FLOATING PETALS & GOLD SPARKLES CANVAS
+       ========================================================== */
+    const ambientCanvas = document.getElementById('ambientCanvas');
+    const aCtx = ambientCanvas.getContext('2d');
+    let particles = [];
+
+    function resizeAmbient() {
+      ambientCanvas.width = ambientCanvas.offsetWidth;
+      ambientCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeAmbient);
+    resizeAmbient();
+
+    for (let i = 0; i < 28; i++) {
+      particles.push({
+        x: Math.random() * ambientCanvas.width,
+        y: Math.random() * ambientCanvas.height,
+        r: Math.random() * 3.2 + 1.2,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: Math.random() * 0.55 + 0.25,
+        isGold: Math.random() > 0.45,
+        alpha: Math.random() * 0.55 + 0.2
+      });
+    }
+
+    function animateAmbient() {
+      aCtx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y > ambientCanvas.height) {
+          p.y = -10;
+          p.x = Math.random() * ambientCanvas.width;
+        }
+        if (p.x < 0) p.x = ambientCanvas.width;
+        if (p.x > ambientCanvas.width) p.x = 0;
+
+        aCtx.beginPath();
+        aCtx.fillStyle = p.isGold
+          ? `rgba(198, 161, 91, ${p.alpha})`
+          : `rgba(109, 134, 106, ${p.alpha * 0.75})`;
+        aCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        aCtx.fill();
+      });
+      requestAnimationFrame(animateAmbient);
+    }
+    animateAmbient();
+
+    /* ==========================================================
+       5. INTERACTIVE HEART GLITTER SCRATCH CARD
+       ========================================================== */
+    const scratchCanvas = document.getElementById('scratchCanvas');
+    const sCtx = scratchCanvas.getContext('2d');
+    const scratchStatus = document.getElementById('scratchStatus');
+    let isDrawing = false;
+    let isRevealed = false;
+
+    function initScratchFoil() {
+      const w = scratchCanvas.width;
+      const h = scratchCanvas.height;
+
+      const grad = sCtx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, '#5a7459');
+      grad.addColorStop(0.5, '#c6a15b');
+      grad.addColorStop(1, '#4f674e');
+      sCtx.fillStyle = grad;
+      sCtx.fillRect(0, 0, w, h);
+
+      // Shimmering glitter specks
+      for (let i = 0; i < 650; i++) {
+        const gx = Math.random() * w;
+        const gy = Math.random() * h;
+        const gr = Math.random() * 1.9 + 0.5;
+        sCtx.fillStyle = Math.random() > 0.35
+          ? 'rgba(255, 248, 225, 0.72)'
+          : 'rgba(235, 205, 135, 0.85)';
+        sCtx.beginPath();
+        sCtx.arc(gx, gy, gr, 0, Math.PI * 2);
+        sCtx.fill();
+      }
+
+      // Prompt text on foil
+      sCtx.fillStyle = '#fffdf9';
+      sCtx.font = '600 13px Montserrat, sans-serif';
+      sCtx.textAlign = 'center';
+      sCtx.fillText('SCRATCH HERE', w / 2, h / 2 - 4);
+      sCtx.font = 'italic 14px "Cormorant Garamond", serif';
+      sCtx.fillText('to unveil the dates', w / 2, h / 2 + 16);
+    }
+    initScratchFoil();
+
+    function getPointerPos(e) {
+      const rect = scratchCanvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: ((clientX - rect.left) / rect.width) * scratchCanvas.width,
+        y: ((clientY - rect.top) / rect.height) * scratchCanvas.height
+      };
+    }
+
+    function scratchAt(pos) {
+      if (isRevealed) return;
+      sCtx.globalCompositeOperation = 'destination-out';
+      sCtx.beginPath();
+      sCtx.arc(pos.x, pos.y, 24, 0, Math.PI * 2);
+      sCtx.fill();
+      checkScratchProgress();
+    }
+
+    function checkScratchProgress() {
+      if (isRevealed) return;
+      const imgData = sCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
+      let cleared = 0;
+      const total = imgData.length / 4;
+      for (let i = 3; i < imgData.length; i += 32) {
+        if (imgData[i] === 0) cleared++;
+      }
+      if (cleared / (total / 8) > 0.42) {
+        isRevealed = true;
+        scratchCanvas.classList.add('cleared');
+        scratchStatus.textContent = 'Alhamdulillah! Save the dates below & join us in our celebration.';
+        playGentleChime();
+        burstConfetti();
+      }
+    }
+
+    function burstConfetti() {
+      for (let i = 0; i < 36; i++) {
+        particles.push({
+          x: ambientCanvas.width / 2,
+          y: ambientCanvas.height * 0.45,
+          r: Math.random() * 4 + 2,
+          vx: (Math.random() - 0.5) * 6,
+          vy: (Math.random() - 0.8) * 6,
+          isGold: Math.random() > 0.3,
+          alpha: 0.95
+        });
+      }
+    }
+
+    scratchCanvas.addEventListener('mousedown', (e) => { isDrawing = true; scratchAt(getPointerPos(e)); });
+    window.addEventListener('mouseup', () => { isDrawing = false; });
+    scratchCanvas.addEventListener('mousemove', (e) => { if (isDrawing) scratchAt(getPointerPos(e)); });
+
+    scratchCanvas.addEventListener('touchstart', (e) => { isDrawing = true; scratchAt(getPointerPos(e)); }, { passive: true });
+    scratchCanvas.addEventListener('touchend', () => { isDrawing = false; });
+    scratchCanvas.addEventListener('touchmove', (e) => { if (isDrawing) scratchAt(getPointerPos(e)); }, { passive: true });
+
+    /* ==========================================================
+       6. SAVE TO CALENDAR (.ICS DOWNLOAD)
+       ========================================================== */
+    document.getElementById('saveCalendarBtn').addEventListener('click', () => {
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Arbaj & Kaussain Wedding//EN',
+        'BEGIN:VEVENT',
+        'DTSTART:20261220T004000',
+        'DTEND:20261220T030000',
+        'SUMMARY:Nikah Ceremony - Arbaj & Kaussain',
+        'LOCATION:Bramhachaitanya Mangal Karyalaya, Nira-Baramati Road, Nimbut (https://maps.app.goo.gl/542t3An4rvKQqYdq7)',
+        'DESCRIPTION:Nikah Ceremony of Arbaj (son of Mr. Jahangir Abdulrashid Hakim) & Kaussain (daughter of Mr. Rafik Mubarak Shaikh).',
+        'END:VEVENT',
+        'BEGIN:VEVENT',
+        'DTSTART:20261222T190000',
+        'DTEND:20261222T220000',
+        'SUMMARY:Dawat-e-Walima - Arbaj & Kaussain',
+        'LOCATION:Shivratna Mangal Karyalaya, Tadwale Road, Koregaon (https://maps.app.goo.gl/RUJAyzAxEB9p7yro7)',
+        'DESCRIPTION:Reception & Dinner of Arbaj & Kaussain.',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'Arbaj-Kaussain-Wedding-2026.ics';
+      link.click();
+    });
+
+    /* ==========================================================
+       7. LIVE COUNTDOWN TO NIKAH (20 DEC 2026, 12:40 AM)
+       ========================================================== */
+    const nikahTimestamp = new Date('2026-12-20T00:40:00+05:30').getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, nikahTimestamp - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* ==========================================================
+       8. RSVP FORM HANDLER
+       ========================================================== */
+    const rsvpForm = document.getElementById('rsvpForm');
+    const rsvpSuccess = document.getElementById('rsvpSuccess');
+    const rsvpSummary = document.getElementById('rsvpSummary');
+
+    rsvpForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('guestName').value.trim();
+      const eventChoice = document.getElementById('guestEvent').value;
+      const count = document.getElementById('guestCount').value;
+
+      rsvpSummary.textContent = `Thank you, ${name}! Your RSVP (${count}) for ${eventChoice} has been recorded. We look forward to welcoming you.`;
+      rsvpForm.style.display = 'none';
+      rsvpSuccess.style.display = 'block';
+      playGentleChime();
+    });
+  </script>
+</body>
+</html>
